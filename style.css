@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Site stylesheet
+   Change the colours in :root to restyle the whole site.
+   ========================================================================== */
+
+/* ---- Colours ---- */
+:root {
+  --ink: #1d2b2f;      /* main text */
+  --muted: #52646a;    /* secondary text */
+  --paper: #f6f8f8;    /* page background */
+  --line: #d5dedf;     /* borders and dividers */
+  --accent: #1d6f6a;   /* focus outline */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8efef;
+    --muted: #a5b6ba;
+    --paper: #121b1d;
+    --line: #2b3a3d;
+    --accent: #5cc2ba;
+  }
+}
+
+/* ---- Base ---- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.65;
+}
+
+/* Centered content column used by header, main and footer */
+.wrap {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---- Header ---- */
+header {
+  border-bottom: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+
+header a {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+/* ---- Main ---- */
+main {
+  padding: 4rem 0 5rem;
+}
+
+/* Title and text next to the image (stacked on small screens) */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 800px) {
+  .hero {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+/* ---- Footer ---- */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---- Accessibility ---- */
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
